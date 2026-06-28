@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Define smooth transitions */
+* {
+  transition-property: background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Dark Mode rules built dynamically */
+.dark {
+  color-scheme: dark;
+}
+
+/* Base Body Override */
+.dark body,
+.dark html,
+.dark #app-root-container,
+.dark .bg-\[\#f8fafc\],
+.dark .bg-\[\#F8FAFC\] {
+  background-color: #0c111d !important; /* Elegant dark navy */
+  color: #f3f4f6 !important;
+}
+
+/* Containers & Cards */
+.dark .bg-white,
+.dark .bg-white\/80 {
+  background-color: #151e33 !important;
+  color: #f3f4f6 !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/40,
+.dark .bg-slate-100,
+.dark .bg-slate-100\/80,
+.dark .bg-slate-150,
+.dark .bg-slate-200,
+.dark .bg-indigo-50\/10,
+.dark .bg-indigo-50\/50 {
+  background-color: #1a253e !important;
+}
+
+.dark .bg-slate-900 {
+  background-color: #0b0f19 !important;
+}
+
+/* Borders */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-300,
+.dark .border-indigo-100,
+.dark .border-indigo-100\/70,
+.dark .border-indigo-100\/80,
+.dark .border-slate-150 {
+  border-color: #212e4c !important;
+}
+
+/* Headings & Text High Contrast */
+.dark .text-slate-900,
+.dark .text-slate-850,
+.dark .text-slate-800,
+.dark .text-slate-950,
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  color: #f9fafb !important;
+}
+
+/* Regular/Muted Texts */
+.dark .text-slate-705,
+.dark .text-slate-700,
+.dark .text-slate-650,
+.dark .text-slate-600,
+.dark .text-slate-550,
+.dark .text-slate-500,
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+.dark .text-slate-400 {
+  color: #6b7280 !important;
+}
+
+/* Hovers */
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-200:hover,
+.dark .hover\:bg-indigo-50\/50:hover {
+  background-color: #1e2b48 !important;
+}
+
+/* Sidebar Specifics */
+.dark aside {
+  background-color: #0f1624 !important;
+  border-color: #1a253e !important;
+}
+
+.dark .bg-\[radial-gradient\(\#e2e8f0_1px\2c transparent_1px\)\] {
+  background-image: radial-gradient(#1f2937 1px, transparent 1px) !important;
+}
+
+.dark aside h1,
+.dark aside p {
+  color: #f9fafb !important;
+}
+
+.dark aside button:hover {
+  background-color: #1e2b48 !important;
+}
+
+/* Input elements */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #151e33 !important;
+  color: #f9fafb !important;
+  border-color: #212e4c !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #6366f1 !important;
+}
+
+.dark ::placeholder {
+  color: #4b5563 !important;
+}
+
+/* Modals */
+.dark .fixed.inset-0.z-50,
+.dark .fixed.inset-0.z-\[99999\],
+.dark [role="dialog"],
+.dark .bg-slate-950\/60 {
+  background-color: rgba(9, 13, 22, 0.75) !important;
+}
+
+.dark .w-72.max-w-xs.bg-white,
+.dark .bg-white.rounded-3xl,
+.dark .bg-white.rounded-2xl,
+.dark .max-w-4xl.bg-white {
+  background-color: #121929 !important;
+  border: 1px solid #212e4c !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Highlight badge adjustments */
+.dark .bg-indigo-50 {
+  background-color: #1e1b4b !important;
+  color: #818cf8 !important;
+  border-color: #312e81 !important;
+}
+
+.dark .bg-emerald-50 {
+  background-color: #064e3b !important;
+  color: #34d399 !important;
+  border-color: #065f46 !important;
+}
+
+.dark .bg-rose-50,
+.dark .bg-red-50 {
+  background-color: #4c0519 !important;
+  color: #f87171 !important;
+  border-color: #991b1b !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: #451a03 !important;
+  color: #fbbf24 !important;
+  border-color: #78350f !important;
+}
+
+/* Interactive Map fixes */
+.dark .md\:w-88.bg-white {
+  background-color: #151e33 !important;
+}
+
+/* SVG stroke matching */
+.dark svg {
+  stroke-opacity: 0.9;
+}
+
+/* Subtle Pulsing Keyframes and interactive styling for scan-friendly QR Codes */
+#app-root-container canvas[ref='canvasRef'] {
+  animation: qr-piston-pulse 2.2s infinite ease-in-out;
+  transform-origin: center;
+  will-change: transform, box-shadow;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+#app-root-container canvas[ref='canvasRef']:hover {
+  transform: scale(1.06) !important;
+  box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.35) !important;
+}
+
+@keyframes qr-piston-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px -2px rgba(47, 55, 71, 0.08);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 8px 18px -1px rgba(99, 102, 241, 0.22);
+  }
+}
+
